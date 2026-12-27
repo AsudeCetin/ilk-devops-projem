@@ -1,0 +1,11 @@
+name: Otomatik Web Sitesi Testi
+on: [push, pull_request]
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: index.html dosyasi var mi kontrol et
+        run: test -f index.html
+      - name: Ana baslik etiketi var mi kontrol et
+        run: grep -q "<h1>" index.html
